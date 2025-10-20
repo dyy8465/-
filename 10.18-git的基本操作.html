@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+        // 获取git仓库的两种方式
+        // 1.将尚未进行版本控制的本地目录转换为git仓库
+        // 2.从其他服务器克隆一个已存在的Git仓库
+
+        // 初始化Git仓库
+        // 打开Git bash
+        // 输入git init命令转换为Git仓库，里面包含了初始的必要文件，这些文件是Git仓库的必要组成部分
+
+
+        // 工作区文件的四种状态
+        // 未跟踪
+        // 未修改
+        // 已修改
+        // 已暂存
+        // Git操作的终极结果：让工作区中的文件都处于“未修改”的状态
+
+        // 检查文件的状态
+        // 使用git status
+
+        // 以精简的方式显示文件的状态
+        // git status -s
+        // git status --short
+
+        // git跟踪新文件
+        // 使用命令 git add 
+        // 可以把文件添加到暂存区中
+
+        // 已精简的方式显示文件的状态
+        // 新添加到暂存区的文件前面有绿色的A标记
+
+        // clear清空窗口
+        // 提交更新操作
+        // git commit -m'新建了index.html这个文件'
+
+        //对已提交的文件进行修改
+        // 红色M表示文件被修改了，但是没有放入暂存区
+
+        // 暂存已修改的文件
+        // 需要再次执行git add命令
+        // 他是一个多功能命令
+        // 1.可以用它跟踪新文件
+        // 2.把已跟踪、且已修改的文件放到暂存区
+        // 3.把有冲突的文件标记为已解决状态
+
+
+        // 提交已暂存的文件
+        // 再次运行git commit -m “提交消息的命令”
+
+
+        // 撤销对文件的修改
+        // git checkout --‘要撤销文件的名字’
+        // 撤销操作的本质：用Git仓库中保存的文件，覆盖工作区中指定的文件
+
+
+        // git status -s
+        // index.html
+        // index.css
+        // index.js
+        // 向暂存区一次性添加多个文件
+    //    git add .
+    // 今后在项目开发中，会经常使用这个命令，将新增和修改后的文件加入暂存区
+
+
+    // 取消已暂存的文件
+    // git reset HEAD 要移除的文件名称 
+
+
+
+    // 跳过使用暂存区域
+    // 工作区-暂存区-git仓库
+    // git commit -a -m “描述消息”
+
+
+    // git 移除文件
+    // git rm -f 对应的文件
+    // git仓库中移除index.css 但保留工作区中的index.css文件
+    // git rm --cached index.css
+
+    // git忽略文件
+    // 1.以#开头的是注释
+    // 2.以/结尾的是目录
+    // 3.以/开头防止递归
+    // 4.以!开头的表示取反
+    // 5.可以使用glob模式进行文件和文件夹的匹配
+
+    // glob模式
+    // 简化后的正则表达式
+    // 星号匹配零个或多个任意字符
+    // [abc]匹配任何一个列在方括号的字符
+    // ？匹配一个任意字符
+
+    // .gitignore文件的例子
+//     1 # 忽略所有的 .a 文件
+// 2 *.a
+// 3
+// 4 # 但跟踪所有的 lib.a，即便你在前面忽略了 .a 文件
+// 5 !lib.a
+// 6
+// 7 # 只忽略当前目录下的 TODO 文件，而不忽略 subdir/TODO
+// 8 /TODO
+// 9
+// 10 # 忽略任何目录下名为 build 的文件夹
+// 11 build/
+// 12
+// 13 # 忽略 doc/notes.txt，但不忽略 doc/server/arch.txt
+// 14 doc/*.txt
+// 15
+// 16 # 忽略 doc/ 目录及其所有子目录下的 .pdf 文件
+// 17 doc/**/*.pdf
+
+
+// 查看git提交历史
+// 使用git log这个简单并且有效的命令
+
+// 查看最近的两条或者三条提交历史
+// git log -2
+
+// 在一行上展示最近两条提交历史的信息
+// git log -2 --pretty=oneline
+
+// 在一行上展示最近两条提交历史的信息，并自定义输出的格式
+// git log -2 --pretty=format:‘%h|%an|%ar|%s’  
+
+// git回退到指定版本
+// git reset --hard<CommitID>
+
+
+
+
+
+    // 小结：
+    // 初始化Git仓库的命令
+    // git init
+    // 查看文件状态的命令
+    // git status 或 git status -s
+    // 一次性将文件加入暂存区命令
+    // git add
+    // 将暂存区的文件提交到Git仓库的命令
+    // git commit -m
+    </script>
+</body>
+</html>
